@@ -13,6 +13,42 @@
 // You don't have to though: it's perfectly okay to write three separate
 // implementations manually. Venture further only if you're curious.
 
+trait Power<RHS = Self> {
+    type Output;
+    fn power(self, other: RHS) -> Self::Output;
+}
+
+impl Power<u16> for u32 {
+    type Output = u32;
+    fn power(self, other: u16) -> u32 {
+        self.pow(other as u32)
+    }
+}
+
+impl Power<u32> for u32 {
+    type Output = u32;
+    fn power(self, other: u32) -> u32 {
+        self.pow(other)
+    }
+}
+
+impl Power<&u32> for u32 {
+    type Output = u32;
+    fn power(self, other: &u32) -> u32 {
+        self.pow(*other)
+    }
+}
+
+//impl<T> Power<T> for u32
+//where
+//    T: Into<u32>
+//{
+//    type Output = u32;
+//    fn power(self, other: T) -> u32 {
+//        self.pow(other.into())
+//    }
+//}
+
 #[cfg(test)]
 mod tests {
     use super::Power;
